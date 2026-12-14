@@ -8,6 +8,7 @@ use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use JeffersonGoncalves\CcpaRetention\Models\Tombstone;
 use JeffersonGoncalves\Filament\CcpaRetention\CcpaRetentionPlugin;
@@ -57,9 +58,9 @@ class TombstoneResource extends Resource
         ];
     }
 
-    public static function canCreate(): bool
+    public static function getCreateAuthorizationResponse(): Response
     {
-        return false;
+        return Response::deny();
     }
 
     public static function modelLabel(string $type): string
